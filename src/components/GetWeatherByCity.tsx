@@ -2,23 +2,25 @@ import { useState } from "react";
 import { GET_WEATHER_VIA_CITY } from "../services/weatherService";
 import { isWeatherError, WeatherData } from "../types/types";
 
-export const GetWeatheryByCity = () => {
+interface GetWeatherByCityProps {
+  onDataRetrieved: React.Dispatch<React.SetStateAction<WeatherData | null>>;
+}
+export const GetWeatherByCity = ({
+  onDataRetrieved,
+}: GetWeatherByCityProps) => {
   const [city, setCity] = useState<string>("");
   const [country, setCountry] = useState<string>("UK");
-  const [data, setData] = useState<WeatherData | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
-    setData(null);
+    onDataRetrieved(null);
     const data = await GET_WEATHER_VIA_CITY(city, country);
-    console.log(data);
-
     if (isWeatherError(data)) {
       setError(`Error ${data.cod}: ${data.message}`);
     } else {
-      setData(data);
+      onDataRetrieved(data);
       console.log(`Weather data retrieved for: ${data.name}`);
     }
   };
@@ -32,8 +34,8 @@ export const GetWeatheryByCity = () => {
       />
 
       <select value={country} onChange={(e) => setCountry(e.target.value)}>
-        <option value="us">US</option>
-        <option value="uk">UK</option>
+        <option value="US">US</option>
+        <option value="UK">UK</option>
       </select>
       <button type="submit">Get Weather</button>
       {error && <p style={{ color: "red" }}>{error}</p>}

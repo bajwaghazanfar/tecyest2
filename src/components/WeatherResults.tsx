@@ -6,13 +6,13 @@ export interface WeatherResultsProps {
     description: string;
     icon: string;
   };
-  currentTemperature: string;
-  feelsLikeTemperature: string;
-  humidity: string;
-  minTemperature: string;
-  maxTemperature: string;
-  windSpeed: string;
-  rainVolume: string;
+  currentTemperature: number;
+  feelsLikeTemperature: number;
+  humidity: number;
+  minTemperature: number;
+  maxTemperature: number;
+  windSpeed: number;
+  rainVolume: number;
 }
 export const WeatherResults = (data: WeatherResultsProps) => {
   return (
