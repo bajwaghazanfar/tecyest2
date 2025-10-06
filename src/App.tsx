@@ -22,7 +22,7 @@ function App() {
           maxTemperature={data.main.temp_max}
           windSpeed={data.wind.speed}
           minTemperature={data.main.temp_min}
-          rainVolume={2}
+          rain={data.rain?.["1h"]}
           currentTemperature={data.main.temp}
         />
       )}

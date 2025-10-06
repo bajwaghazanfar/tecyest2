@@ -8,7 +8,9 @@ export const GET_WEATHER_VIA_CITY = async (
   country: string
 ): Promise<WeatherData | Error> => {
   try {
-    const res = await fetch(`${URL}?q=${city},${country}&appid=${API_KEY}`);
+    const res = await fetch(
+      `${URL}?q=${city},${country}&appid=${API_KEY}&units=metric`
+    );
     if (res.status !== 200) {
       const errorData: Error = await res.json();
       return errorData;

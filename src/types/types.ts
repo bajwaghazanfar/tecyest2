@@ -29,6 +29,9 @@ export interface WeatherData {
   clouds: {
     all: number;
   };
+  rain?: {
+    "1h": number;
+  };
   dt: number;
   sys: {
     type: number;
