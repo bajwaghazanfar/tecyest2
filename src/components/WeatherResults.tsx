@@ -1,5 +1,3 @@
-import { WeatherData } from "../types/types";
-
 export interface WeatherResultsProps {
   currentWeatherConditions: {
     main: string;

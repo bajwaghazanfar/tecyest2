@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { GET_WEATHER_VIA_CITY } from "../services/weatherService";
+
 import { isWeatherError, WeatherData } from "../types/types";
+import { GET_WEATHER_VIA_CITY } from "../services/weatherService";
 
 interface GetWeatherByCityProps {
   onDataRetrieved: React.Dispatch<React.SetStateAction<WeatherData | null>>;
